@@ -415,6 +415,19 @@ header {
 .dialog p {
   margin: 12px 0;
 }
+.install-hint {
+  margin: 8px 16px;
+  color: #aab7ca;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.install-hint summary { cursor: pointer; color: #aab8ff; }
+.install-hint p, .install-hint button { margin-top: 8px; }
+@media (display-mode: standalone) {
+  .auth { padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  .conversation header { padding-top: max(15px, env(safe-area-inset-top)); }
+  .profile { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+}
 @media (max-width: 680px) {
   .sidebar {
     width: 100%;
