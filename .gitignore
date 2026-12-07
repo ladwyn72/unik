@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.log
+coverage/
+mobile/android/
+mobile/ios/
+desktop/release/
