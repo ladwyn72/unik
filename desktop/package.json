@@ -1,1 +1,35 @@
-{"name":"unik-desktop","version":"1.0.0","private":true,"main":"main.cjs","scripts":{"start":"electron .","build":"electron-builder --dir","dist":"electron-builder"},"devDependencies":{"electron":"^37.0.0","electron-builder":"^26.0.12"},"build":{"appId":"com.unik.chat","productName":"Unik Chat","directories":{"output":"release"},"files":["main.cjs","connect.html"],"win":{"target":"nsis"},"linux":{"target":"AppImage"},"mac":{"target":"dmg"}}}
+{
+  "name": "unik-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.unik.chat",
+    "productName": "Unik Chat",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "connect.html"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  }
+}
