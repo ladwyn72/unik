@@ -1,0 +1,38 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start isolated test database
+        shell: bash
+        run: |
+          db_password=$(openssl rand -hex 24)
+          jwt_secret=$(openssl rand -hex 48)
+          echo "::add-mask::$db_password"
+          echo "::add-mask::$jwt_secret"
+          echo "DATABASE_URL=postgresql://unik:$db_password@127.0.0.1:5432/unik" >> "$GITHUB_ENV"
+          echo "JWT_SECRET=$jwt_secret" >> "$GITHUB_ENV"
+          docker run -d --name unik-ci-db -p 127.0.0.1:5432:5432 -e POSTGRES_DB=unik -e POSTGRES_USER=unik -e POSTGRES_PASSWORD="$db_password" postgres:16-alpine
+          for i in {1..60}; do
+            if docker exec unik-ci-db pg_isready -U unik -d unik; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: npm ci --prefix server
+      - run: npm ci --prefix client
+      - run: npm run build --prefix client
+      - run: |
+          node server/index.js > /tmp/unik-ci.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:3000/api/health; then break; fi
+            sleep 1
+          done
+          node scripts/smoke.mjs
+          node scripts/load.mjs 100 5
+      - if: failure()
+        run: cat /tmp/unik-ci.log

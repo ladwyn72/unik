@@ -10,4 +10,6 @@ CREATE TABLE IF NOT EXISTS messages (
 );
 CREATE INDEX IF NOT EXISTS messages_channel_id_idx ON messages(channel_id,id DESC);
 CREATE INDEX IF NOT EXISTS messages_search_idx ON messages USING GIN (to_tsvector('simple',body));
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS search_indexed BOOLEAN NOT NULL DEFAULT FALSE;
+CREATE INDEX IF NOT EXISTS messages_pending_search_idx ON messages(id) WHERE NOT search_indexed;
 INSERT INTO channels(name,description) VALUES ('Общий','Общение на любые темы'),('Учёба','Задания, проекты и вопросы'),('Разработка','Код и технические обсуждения'),('Оффтоп','Всё остальное') ON CONFLICT DO NOTHING;
