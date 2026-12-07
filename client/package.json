@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build && node scripts/build-pwa.mjs",
-    "test:pwa": "node --test scripts/pwa.test.mjs",
+    "test:pwa": "node --test scripts/*.test.mjs",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {

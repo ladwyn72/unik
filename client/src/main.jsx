@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import "./style.css";
+import { bindMobileViewport } from "./mobile-viewport.js";
 
 const isNative = window.Capacitor?.isNativePlatform?.() || false;
 if (import.meta.env.PROD && !isNative && window.isSecureContext && "serviceWorker" in navigator) {
@@ -83,11 +84,11 @@ function App() {
     [hasOlder, setHasOlder] = useState(false),
     [serverInput, setServerInput] = useState(base);
   const active = useRef(null),
-    bottom = useRef(null),
     list = useRef(null),
     loadingMessages = useRef(0),
     scrollNext = useRef(true);
   active.current = selected;
+  useEffect(() => bindMobileViewport(() => list.current), []);
   const api = async (url, options = {}) => {
     const res = await fetch(base + url, {
       ...options,
@@ -232,7 +233,7 @@ function App() {
   }, [token, base]);
   useEffect(() => {
     if (scrollNext.current) {
-      bottom.current?.scrollIntoView({ behavior: "auto" });
+      if (list.current) list.current.scrollTop = list.current.scrollHeight;
       scrollNext.current = false;
     }
   }, [messages]);
@@ -546,7 +547,6 @@ function App() {
                       </div>
                     </div>
                   ))}
-                  <div ref={bottom} />
                 </>
               )}
             </div>

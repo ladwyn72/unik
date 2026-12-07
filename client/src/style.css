@@ -288,6 +288,7 @@ header {
 }
 .message-list {
   flex: 1;
+  min-height: 0;
   overflow: auto;
   padding: 24px max(24px, calc((100% - 850px) / 2));
   display: flex;
@@ -333,6 +334,7 @@ header {
 }
 .composer {
   display: flex;
+  flex-shrink: 0;
   gap: 12px;
   align-items: end;
   padding: 18px max(24px, calc((100% - 850px) / 2));
@@ -341,6 +343,7 @@ header {
 }
 .composer textarea {
   resize: none;
+  min-width: 0;
   max-height: 150px;
   min-height: 48px;
 }
@@ -429,6 +432,35 @@ header {
   .profile { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
 }
 @media (max-width: 680px) {
+  html, body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+  }
+  #root {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--app-viewport-top, 0px);
+    height: var(--app-viewport-height, 100dvh);
+    overflow: hidden;
+  }
+  /* iOS Safari zooms when editable controls use a font smaller than 16px. */
+  input, textarea, select {
+    font-size: 16px;
+  }
+  .shell {
+    height: 100%;
+  }
+  .auth {
+    overflow-y: auto;
+    align-content: safe center;
+  }
+  .overlay {
+    position: absolute;
+    overflow-y: auto;
+    align-content: safe center;
+  }
   .sidebar {
     width: 100%;
     min-width: 0;
@@ -450,6 +482,7 @@ header {
   }
   header {
     padding: 12px;
+    flex-shrink: 0;
   }
   .message-list {
     padding: 15px;
