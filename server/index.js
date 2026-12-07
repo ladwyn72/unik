@@ -179,7 +179,13 @@ const heartbeat = setInterval(() => {
 }, 30000);
 heartbeat.unref();
 if (process.env.STATIC_DIR) {
-  app.use(express.static(process.env.STATIC_DIR));
+  app.use(express.static(process.env.STATIC_DIR, {
+    setHeaders(res, file) {
+      if (file.endsWith("service-worker.js") || file.endsWith("index.html") || file.endsWith("manifest.webmanifest")) {
+        res.setHeader("Cache-Control", "no-cache");
+      }
+    },
+  }));
   app.get("/", (_req, res) =>
     res.sendFile(path.resolve(process.env.STATIC_DIR, "index.html")),
   );

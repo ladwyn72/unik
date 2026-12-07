@@ -15,6 +15,39 @@ import {
 } from "lucide-react";
 import "./style.css";
 
+const isNative = window.Capacitor?.isNativePlatform?.() || false;
+if (import.meta.env.PROD && !isNative && window.isSecureContext && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js").catch(console.warn);
+  });
+}
+
+function InstallHint() {
+  const [prompt, setPrompt] = useState(null);
+  const [installed, setInstalled] = useState(
+    window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true,
+  );
+  useEffect(() => {
+    const capture = event => { event.preventDefault(); setPrompt(event); };
+    const done = () => { setInstalled(true); setPrompt(null); };
+    window.addEventListener("beforeinstallprompt", capture);
+    window.addEventListener("appinstalled", done);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", capture);
+      window.removeEventListener("appinstalled", done);
+    };
+  }, []);
+  if (isNative || installed) return null;
+  return <details className="install-hint">
+    <summary>Установить приложение</summary>
+    {prompt ? <button className="primary" onClick={async () => {
+      await prompt.prompt(); await prompt.userChoice; setPrompt(null);
+    }}>Добавить Unik Chat</button> :
+      <p>На iPhone открой Safari → «Поделиться» → «На экран Домой» → «Добавить». На Android или ПК используй меню установки браузера.</p>}
+    {!window.isSecureContext && <p>Для полноценной установки и офлайн-запуска нужен HTTPS.</p>}
+  </details>;
+}
+
 const initialBase =
   localStorage.getItem("unik-server") || import.meta.env.VITE_API_URL || "";
 const time = (value) =>
@@ -356,6 +389,7 @@ function App() {
             >
               <Settings size={15} /> Адрес сервера
             </button>
+            <InstallHint />
           </section>
         </main>
       ) : (
@@ -376,6 +410,7 @@ function App() {
                 <Settings size={19} />
               </button>
             </div>
+            <InstallHint />
             <form className="search" onSubmit={search}>
               <Search size={18} />
               <input
