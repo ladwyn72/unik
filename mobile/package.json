@@ -1,0 +1,1 @@
+{"name":"unik-mobile","version":"1.0.0","private":true,"scripts":{"build":"npm --prefix ../client run build && cap sync","android":"cap open android","ios":"cap open ios","add:android":"cap add android","add:ios":"cap add ios"},"dependencies":{"@capacitor/core":"^7.4.0","@capacitor/android":"^7.4.0","@capacitor/ios":"^7.4.0"},"devDependencies":{"@capacitor/cli":"^7.4.0"}}

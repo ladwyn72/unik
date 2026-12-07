@@ -1,0 +1,1 @@
+{"appId":"com.unik.chat","appName":"Unik Chat","webDir":"../client/dist","server":{"androidScheme":"https","cleartext":true},"android":{"allowMixedContent":true}}
