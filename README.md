@@ -1,16 +1,4 @@
-<!-- README for Unik Chat -->
-<div align="center">
-  <h1>Unik Chat</h1>
-  <p><strong>Один чат. Все твои устройства.</strong></p>
-  <p>Учебный многоплатформенный мессенджер с общим сервером, каналами и сообщениями в реальном времени.</p>
-  <p>
-    <a href="https://github.com/ladwyn72/unik/actions/workflows/ci.yml"><img src="https://github.com/ladwyn72/unik/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-    <img src="https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white" alt="Node.js 22">
-    <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19">
-  </p>
-</div>
 
----
 
 ## О проекте
 
@@ -28,32 +16,6 @@
 - **Несколько клиентов:** адаптивный веб-интерфейс, установка как PWA, desktop-клиент на Electron и мобильная оболочка на Capacitor.
 - **Настройка сервера:** клиент может подключаться к указанному URL сервера.
 - **Автопереподключение:** веб-клиент пытается восстановить WebSocket-соединение после разрыва.
-
-При первом запуске база данных автоматически получает стартовые каналы: «Общий», «Учёба», «Разработка» и «Оффтоп».
-
-## Архитектура
-
-    ┌────────────────────────────────────────────────────┐
-    │                       Клиенты                       │
-    │                                                    │
-    │       Web / PWA       Desktop       Android / iOS   │
-    │       React + Vite    Electron      Capacitor      │
-    └───────────────┬──────────────┬───────────────┬──────┘
-                    └──────────────┼───────────────┘
-                                   │ HTTP / WebSocket
-                                   ▼
-                        ┌────────────────────┐
-                        │   Node.js + API    │
-                        │   Express + ws     │
-                        └─────────┬──────────┘
-                                  │
-                        ┌─────────┴──────────┐
-                        ▼                    ▼
-                  PostgreSQL           Elasticsearch
-                  данные и              полнотекстовый
-                  история               поиск
-
-Elasticsearch используется для поиска, если он доступен. При ошибке поискового сервиса сервер выполняет резервный поиск средствами PostgreSQL.
 
 ## Технологии
 
